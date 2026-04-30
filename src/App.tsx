@@ -34,6 +34,10 @@ function App() {
     )
   }
 
+  const deleteTask = (taskId: number) => {
+    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId))
+  }
+
   return (
     <>
       <div>
@@ -58,6 +62,12 @@ function App() {
                 onClick={() => toggleTask(task.id)}
               >
                 {task.completed ? '✅' : '⬜'}
+              </button>
+              <button
+                type="button"
+                onClick={() => deleteTask(task.id)}
+              >
+                🗑️
               </button>
             </li>
           ))}
