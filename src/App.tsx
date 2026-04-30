@@ -82,49 +82,80 @@ function App() {
     }
   }
   return (
-    <>
-      <div>
-        <h1>Todo List</h1>
-        {isLoading && <p>Loading...</p>}
-        {errorMessage && <p style={{ color: 'red' }}>{errorMessage}</p>}
-        <p>Total tasks: {tasks.length}</p>
-        <form onSubmit={handleSubmit}>
-          <input
-            type="text"
-            placeholder="Add a task"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-          />
-          <button type="submit">Add</button>
-        </form>
+    <div className="app">
+      <header className="app__header">
+        <div>
+          <p className="app__eyebrow">Today</p>
+          <h1 className="app__title">Todo List</h1>
+          <p className="app__subtitle">Keep your day sharp with tiny wins.</p>
+        </div>
+        <div className="app__meta">
+          <span className="app__count">{tasks.length}</span>
+          <span className="app__label">total tasks</span>
+        </div>
+      </header>
 
-        <ul>
-          {tasks.map((task) => (
-            <li key={task.id}>
-              <span style={{ textDecoration: task.completed ? 'line-through' : 'none' }}>{task.title}</span>
+      <div className="app__status">
+        {isLoading && <p className="app__status-text">Loading...</p>}
+        {errorMessage && <p className="app__status-text app__status-text--error">{errorMessage}</p>}
+      </div>
+
+      <form
+        className="app__form"
+        onSubmit={handleSubmit}
+      >
+        <input
+          className="app__input"
+          type="text"
+          placeholder="Add a task"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+        />
+        <button
+          className="app__button"
+          type="submit"
+        >
+          Add
+        </button>
+      </form>
+
+      <ul className="app__list">
+        {tasks.map((task) => (
+          <li
+            className={`app__item${task.completed ? ' is-completed' : ''}`}
+            key={task.id}
+          >
+            <span className="app__task-title">{task.title}</span>
+            <div className="app__actions">
               <button
+                className="app__icon-button"
                 type="button"
                 onClick={() => toggleTask(task)}
+                aria-label={task.completed ? 'Mark as not completed' : 'Mark as completed'}
               >
                 {task.completed ? '✅' : '⬜'}
               </button>
               <button
+                className="app__icon-button"
                 type="button"
                 onClick={() => renameTask(task)}
+                aria-label="Rename task"
               >
                 ✏️
               </button>
               <button
+                className="app__icon-button app__icon-button--danger"
                 type="button"
                 onClick={() => removeTask(task.id)}
+                aria-label="Delete task"
               >
                 🗑️
               </button>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
