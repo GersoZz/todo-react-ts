@@ -33,7 +33,7 @@ export const updateTaskApi = async (taskId: number, payload: UpdateTaskDTO): Pro
 }
 
 export const deleteTaskApi = async (taskId: number): Promise<void> => {
-  const response = await fetch(`${BASE_URL}/tasks/${taskId}`, {
+  await fetch(`${BASE_URL}/tasks/${taskId}`, {
     method: 'DELETE',
   })
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState, type SubmitEvent } from 'react'
 import './App.css'
 import type { Task } from './types/task'
-import { getTasksApi } from './services/crudApi'
+import { createTaskApi, getTasksApi } from './services/crudApi'
 
 function App() {
   const [tasks, setTasks] = useState<Task[]>([])
@@ -28,11 +28,22 @@ function App() {
     load()
   }, [])
 
-  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
 
     const trimmedTitle = title.trim()
     if (trimmedTitle === '') return
+
+    try {
+      const createdTask = await createTaskApi({
+        title: trimmedTitle,
+      })
+
+      setTasks((prevTasks) => [...prevTasks, createdTask])
+      setTitle('')
+    } catch (error) {
+      setErrorMessage('Failed to create task')
+    }
   }
 
   return (
